@@ -1,6 +1,6 @@
-import { Client, GatewayIntentBits } from 'discord.js';
-import { execute as karaokeExecute } from './commands/karaoke.js';
-import { execute as utauExecute } from './commands/utau.js';
+import { Client, GatewayIntentBits, REST, Routes } from 'discord.js';
+import { execute as karaokeExecute, data as karaokeData } from './commands/karaoke.js';
+import { execute as utauExecute, data as utauData } from './commands/utau.js';
 import { createServer } from 'node:http';
 import 'dotenv/config';
 
@@ -34,8 +34,20 @@ client.on('interactionCreate', async interaction => {
   }
 });
 
-client.once('ready', () => {
+client.once('ready', async () => {
   console.log(`🥔 Karaoke Bot ready — ${client.user.tag}`);
+
+  // 起動時に自動でスラッシュコマンド登録
+  try {
+    const rest = new REST().setToken(process.env.DISCORD_TOKEN);
+    await rest.put(
+      Routes.applicationCommands(process.env.CLIENT_ID),
+      { body: [karaokeData.toJSON(), utauData.toJSON()] },
+    );
+    console.log('✅ スラッシュコマンド登録完了');
+  } catch (err) {
+    console.error('❌ コマンド登録失敗:', err);
+  }
 });
 
 client.login(process.env.DISCORD_TOKEN);
