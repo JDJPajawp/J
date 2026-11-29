@@ -1,7 +1,14 @@
 import { Client, GatewayIntentBits } from 'discord.js';
 import { execute as karaokeExecute } from './commands/karaoke.js';
 import { execute as utauExecute } from './commands/utau.js';
+import { createServer } from 'node:http';
 import 'dotenv/config';
+
+// Render Web Service用ダミーHTTPサーバー
+const PORT = process.env.PORT || 3000;
+createServer((_, res) => res.end('ok')).listen(PORT, () => {
+  console.log(`🥔 HTTP listening on port ${PORT}`);
+});
 
 const client = new Client({
   intents: [
