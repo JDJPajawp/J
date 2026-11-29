@@ -6,8 +6,8 @@ import 'dotenv/config';
 const rest = new REST().setToken(process.env.DISCORD_TOKEN);
 
 await rest.put(
-  Routes.applicationGuildCommands(process.env.CLIENT_ID, process.env.GUILD_ID),
+  Routes.applicationCommands(process.env.CLIENT_ID),
   { body: [karaokeData.toJSON(), utauData.toJSON()] },
 );
 
-console.log('✅ スラッシュコマンド登録完了');
+console.log('✅ グローバルスラッシュコマンド登録完了 (反映まで最大1時間)');
