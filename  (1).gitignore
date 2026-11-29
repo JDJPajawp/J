@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.wav
+*.webm
+*.mp4
+*.m4a
+/tmp/*.wav
