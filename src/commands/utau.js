@@ -39,6 +39,7 @@ export const data = new SlashCommandBuilder()
       .setRequired(false)
   );
 
+
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // 検索 (yt-dlp, ダウンロードなし)
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
