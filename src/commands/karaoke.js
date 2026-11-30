@@ -61,7 +61,10 @@ function getCookiePath() {
 }
 
 function ytdlpBaseArgs() {
-  const args = ['--js-runtimes', 'nodejs'];
+  const args = [
+    '--js-runtimes', 'nodejs',
+    '--extractor-args', 'youtube:player_client=web',
+  ];
   const cookiePath = getCookiePath();
   if (cookiePath) args.push('--cookies', cookiePath);
   return args;
