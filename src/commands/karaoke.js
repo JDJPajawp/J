@@ -22,18 +22,18 @@ import { spawn } from 'node:child_process';
 export const data = new SlashCommandBuilder()
   .setName('karaoke')
   .setDescription('URLまたは曲名を直接指定してVCで流す')
+  .addStringOption(opt =>
+    opt
+      .setName('url')
+      .setDescription('YouTubeのURLまたは曲名')
+      .setRequired(true)
+  )
   .addChannelOption(opt =>
     opt
       .setName('channel')
       .setDescription('接続するVC (省略で自分のVC)')
       .addChannelTypes(ChannelType.GuildVoice, ChannelType.GuildStageVoice)
       .setRequired(false)
-  )
-  .addStringOption(opt =>
-    opt
-      .setName('url')
-      .setDescription('YouTubeのURLまたは曲名')
-      .setRequired(true)
   );
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
