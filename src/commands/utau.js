@@ -44,9 +44,28 @@ export const data = new SlashCommandBuilder()
 // 検索 (yt-dlp, ダウンロードなし)
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+// Cookieファイルを一時書き出し (環境変数から)
+function writeCookieFile() {
+  const cookies = process.env.YOUTUBE_COOKIES;
+  if (!cookies) return null;
+  const cookiePath = '/tmp/yt-cookies.txt';
+  import('node:fs').then(({ writeFileSync }) => {
+    writeFileSync(cookiePath, cookies, 'utf8');
+  }).catch(() => {});
+  return cookiePath;
+}
+
+function ytdlpBaseArgs() {
+  const args = ['--js-runtimes', 'nodejs'];
+  const cookiePath = writeCookieFile();
+  if (cookiePath) args.push('--cookies', cookiePath);
+  return args;
+}
+
 function searchTracks(query) {
   return new Promise((resolve, reject) => {
     const args = [
+      ...ytdlpBaseArgs(),
       `ytsearch5:${query}`,
       '--no-playlist',
       '--dump-json',

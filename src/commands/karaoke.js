@@ -73,12 +73,32 @@ export async function connectToChannel(channel, client) {
   return conn;
 }
 
+// Cookieファイルを一時書き出し (環境変数から)
+function writeCookieFile() {
+  const cookies = process.env.YOUTUBE_COOKIES;
+  if (!cookies) return null;
+  const cookiePath = '/tmp/yt-cookies.txt';
+  import('node:fs').then(({ writeFileSync }) => {
+    writeFileSync(cookiePath, cookies, 'utf8');
+  }).catch(() => {});
+  return cookiePath;
+}
+
+// 共通のyt-dlp追加引数
+function ytdlpBaseArgs() {
+  const args = ['--js-runtimes', 'nodejs'];
+  const cookiePath = writeCookieFile();
+  if (cookiePath) args.push('--cookies', cookiePath);
+  return args;
+}
+
 export function downloadAudio(query, outDir) {
   return new Promise((resolve, reject) => {
     const target = query.startsWith('http') ? query : `ytsearch1:${query}`;
     const outTemplate = join(outDir, '%(id)s.%(ext)s');
 
     const args = [
+      ...ytdlpBaseArgs(),
       '--no-playlist',
       '--extract-audio',
       '--audio-format', 'wav',
